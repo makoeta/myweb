@@ -23,3 +23,18 @@ npm run build    # Node server build (.output/)
 npm run generate # fully static site
 npm run preview
 ```
+
+## Edit content
+
+Projects, career, research and skills live in `content/` and can be edited with
+[Sveltia CMS](https://sveltiacms.app) (`public/admin/`).
+
+- **Online:** open `/admin/` on the deployed site and sign in with a GitHub
+  [fine-grained token](https://github.com/settings/personal-access-tokens/new)
+  limited to this repo, with *Contents: read and write*. Saving commits to
+  `main`, which redeploys the site.
+- **Locally:** run `npm run dev`, open <http://localhost:3000/admin/index.html>
+  in Chrome or Edge, choose *Work with Local Repository* and pick the project
+  folder. Changes are written to your files; commit them yourself.
+
+When you change a schema in `content.config.ts`, update `public/admin/config.yml` too.
