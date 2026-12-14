@@ -45,7 +45,7 @@
 
 html,
 body {
-  background: var(--w-desktop);
+  background: #070b1f;
 }
 
 body {
@@ -64,11 +64,25 @@ body {
 /* component classes live in the components layer so Tailwind utilities
    (e.g. `max-md:hidden` on a `.btn95`) can still override them */
 @layer components {
-  /* desktop wallpaper: flat teal with a very faint dither so it isn't dead flat */
+  /* desktop wallpaper: the pixel-art starry sky (480×270, drawn in Aseprite),
+     scaled up without smoothing so the pixels stay crisp. --wallpaper is set
+     in layouts/default.vue so the URL gets the deploy base path. The dark
+     navy fallback matches the top of the sky while the image loads. */
   .desktop {
-    background-color: var(--w-desktop);
-    background-image: radial-gradient(rgb(0 0 0 / 0.07) 1px, transparent 1px);
-    background-size: 3px 3px;
+    isolation: isolate;
+  }
+  /* on its own fixed layer: image-rendering is inherited, so setting it on
+     .desktop would pixelate every screenshot inside the windows too */
+  .desktop::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-color: #070b1f;
+    background-image: var(--wallpaper, none);
+    background-size: cover;
+    background-position: center bottom;
+    image-rendering: pixelated;
   }
 
   /* ── windows ── */
