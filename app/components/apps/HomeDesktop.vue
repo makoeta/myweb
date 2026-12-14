@@ -7,17 +7,41 @@ import { PAPERS, RESEARCH_STATUS_META, type ResearchStatus } from "~/utils/resea
 
 const socials = SOCIAL_LINKS;
 
-// rotating role line under the headline — cycles with the decrypt effect.
-const roles = ["web apps", "agentic systems", "AI projects"];
-const roleIndex = ref(0);
-let roleTimer: ReturnType<typeof setInterval> | undefined;
-
-onMounted(() => {
-  roleTimer = setInterval(() => {
-    roleIndex.value = (roleIndex.value + 1) % roles.length;
-  }, 4200);
-});
-onBeforeUnmount(() => clearInterval(roleTimer));
+// Welcome dialog topics, like the Windows 98 welcome screen: hovering or
+// focusing one shows its blurb on the right, clicking opens its window.
+const topics = [
+  {
+    to: "/projects",
+    label: "Explore my projects",
+    icon: "i-pixelarticons-folder",
+    blurb: "AI frameworks, web apps and self-hosting setups: things i built during my studies and in my free time.",
+  },
+  {
+    to: "/career",
+    label: "Where i've worked",
+    icon: "i-pixelarticons-briefcase",
+    blurb: "Working-student jobs on agentic AI and web development, tutoring deep learning, and my software engineering studies.",
+  },
+  {
+    to: "/skills",
+    label: "What i work with",
+    icon: "i-pixelarticons-sliders",
+    blurb: "Python, TypeScript, Vue / Nuxt, PyTorch, Docker and the rest of my everyday stack.",
+  },
+  {
+    to: "/research",
+    label: "Research",
+    icon: "i-pixelarticons-notes",
+    blurb: "My theses and a research paper on in-context reinforcement learning.",
+  },
+  {
+    to: "/contact",
+    label: "Get in touch",
+    icon: "i-pixelarticons-mail",
+    blurb: "Always happy to chat: reach me via e-mail, LinkedIn or GitHub.",
+  },
+];
+const hovered = ref<(typeof topics)[number] | null>(null);
 
 // surface the 3 most recent jobs on the landing page (studies excluded).
 // getCachedData reuses the payload from the initial load: without it,
@@ -49,59 +73,73 @@ const openCareer = () => router.push("/career");
     <!-- welcome -->
     <RetroWindow
       v-if="!closed.has('welcome')"
-      title="Welcome to MaxOS 98"
+      title="Welcome"
       icon="i-pixelarticons-human"
       class="lg:col-span-7"
-      body-class="p-4 sm:p-5"
       @close="closed.add('welcome')"
     >
-      <div class="flex flex-col gap-4">
-        <div class="sunken bg-black! px-3 py-2 mono95 text-lg leading-snug text-[#c0c0c0]">
-          C:\&gt; whoami<br />
-          <span class="text-white">maximilian_koenig</span>
+      <!-- header band -->
+      <div class="flex items-center gap-4 border-b border-[#808080] bg-white px-4 py-3 shadow-[0_1px_0_#fff] sm:px-5">
+        <div class="min-w-0 flex-1">
+          <h1 class="pixel text-3xl leading-tight font-bold sm:text-4xl">Hi, I'm Max.</h1>
+          <p class="mt-1 text-[13px] text-[#404040]">
+            software developer &amp; master's student in software engineering
+          </p>
         </div>
+        <UIcon name="i-pixelarticons-device-laptop" class="size-12 shrink-0 text-[#000080] max-sm:hidden" />
+      </div>
 
-        <h1 class="pixel text-3xl leading-tight font-bold wrap-break-word sm:text-5xl">
-          <DecryptText text="Maximilian König" :interval="32" :cycles-per-char="6" />
-        </h1>
+      <div class="grid gap-3 p-3 sm:grid-cols-[minmax(0,15rem)_1fr] sm:p-4">
+        <!-- topics -->
+        <ul class="flex flex-col" @mouseleave="hovered = null">
+          <li v-for="t in topics" :key="t.to">
+            <NuxtLink
+              :to="t.to"
+              class="topic flex items-center gap-2.5 px-2 py-1.5 text-[13px] outline-none"
+              @mouseenter="hovered = t"
+              @focus="hovered = t"
+              @blur="hovered = null"
+            >
+              <UIcon :name="t.icon" class="size-5 shrink-0" />
+              <span class="truncate">{{ t.label }}</span>
+            </NuxtLink>
+          </li>
+        </ul>
 
-        <p class="text-base">
-          software developer &amp; student — building
-          <b class="bg-[#000080] px-1 text-white">
-            <DecryptText
-              :key="roleIndex"
-              :text="roles[roleIndex] ?? ''"
-              :interval="40"
-              :cycles-per-char="5"
-              watch-text
-            />
-          </b>
-          <span class="cursor-blink">_</span>
-        </p>
-
-        <hr class="hr95 my-0" />
-
-        <div class="flex flex-wrap items-center gap-2">
-          <NuxtLink to="/projects" class="btn95 is-default">
-            <UIcon name="i-pixelarticons-folder" class="size-4" /> View projects
-          </NuxtLink>
-          <NuxtLink to="/contact" class="btn95">
-            <UIcon name="i-pixelarticons-mail" class="size-4" /> Get in touch
-          </NuxtLink>
-          <span class="flex-1" />
-          <a
-            v-for="s in socials"
-            :key="s.label"
-            :href="s.to"
-            target="_blank"
-            rel="noopener"
-            :aria-label="s.label"
-            class="btn95 min-w-0! px-2!"
-          >
-            <UIcon :name="s.icon" class="size-4" />
-          </a>
-          <MailButton class="min-w-0! px-2!" />
+        <!-- blurb -->
+        <div class="sunken flex min-h-36 flex-col gap-2 px-3! py-2.5! text-[13px] leading-relaxed">
+          <template v-if="hovered">
+            <p class="pixel text-base font-semibold">{{ hovered.label }}</p>
+            <p>{{ hovered.blurb }}</p>
+            <p class="mt-auto text-xs text-[#404040]">Click to open.</p>
+          </template>
+          <template v-else>
+            <p>
+              I'm studying software engineering at Hochschule Heilbronn and build
+              <b>web apps</b>, <b>agentic systems</b> and <b>AI projects</b>.
+            </p>
+            <p>Pick a topic on the left to get started, or just poke around the desktop.</p>
+          </template>
         </div>
+      </div>
+
+      <hr class="hr95 mx-3 my-0" />
+
+      <div class="flex flex-wrap items-center gap-2 p-3">
+        <a
+          v-for="s in socials"
+          :key="s.label"
+          :href="s.to"
+          target="_blank"
+          rel="noopener"
+          :aria-label="s.label"
+          class="btn95 min-w-0! px-2!"
+        >
+          <UIcon :name="s.icon" class="size-4" />
+        </a>
+        <MailButton class="min-w-0! px-2!" />
+        <span class="flex-1" />
+        <button type="button" class="btn95" @click="closed.add('welcome')">Close</button>
       </div>
     </RetroWindow>
 
@@ -221,16 +259,13 @@ const openCareer = () => router.push("/career");
 </template>
 
 <style scoped>
-.cursor-blink {
-  animation: cursor-blink 1.1s step-end infinite;
+/* welcome topics: flat until hovered, then a raised button like Win98's welcome screen */
+.topic:hover,
+.topic:focus-visible {
+  background: var(--w-face);
+  box-shadow: var(--w-raised);
 }
-@keyframes cursor-blink {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
-  }
+.topic:focus-visible span {
+  outline: 1px dotted #000;
 }
 </style>
