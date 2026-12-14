@@ -26,11 +26,11 @@ export const PAPERS: Paper[] = [
   {
     kind: "Research Paper",
     title: "In-Context Reinforcement Learning Experts",
-    status: "ongoing",
+    status: "done",
     description:
-      "An ongoing research paper on in-context reinforcement learning, built around the FastICLE project.",
-    to: "/projects/student/fasticle",
-    cta: "see the FastICLE project",
+      "A research paper on in-context reinforcement learning, built around the HALEX project.",
+    to: "/projects/student/halex",
+    cta: "see the HALEX project",
   },
   {
     kind: "Master Thesis",
