@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The desktop "widgets" (welcome, screensaver, featured projects, career,
+// The desktop "widgets" (welcome, featured projects, career,
 // research). Always mounted under the app windows, see layouts/default.vue.
 import ProjectDisplay from "~/components/projectDisplay.vue";
 import { SOCIAL_LINKS } from "~/utils/site";
@@ -75,7 +75,7 @@ const openCareer = () => router.push("/career");
       v-if="!closed.has('welcome')"
       title="Welcome"
       icon="logo"
-      class="lg:col-span-7"
+      class="lg:col-span-12"
       @close="closed.add('welcome')"
     >
       <!-- header band -->
@@ -140,22 +140,6 @@ const openCareer = () => router.push("/career");
         <MailButton class="min-w-0! px-2!" />
         <span class="flex-1" />
         <button type="button" class="btn95" @click="closed.add('welcome')">Close</button>
-      </div>
-    </RetroWindow>
-
-    <!-- 3d screensaver -->
-    <RetroWindow
-      v-if="!closed.has('screensaver')"
-      title="screensaver.scr"
-      icon="computer"
-      class="lg:col-span-5"
-      :status="['Running', 'OpenGL']"
-      @close="closed.add('screensaver')"
-    >
-      <div class="sunken relative h-56 overflow-hidden bg-black! sm:h-72 lg:h-[19.5rem]">
-        <ClientOnly>
-          <HeroThree color="#33ff99" />
-        </ClientOnly>
       </div>
     </RetroWindow>
 
