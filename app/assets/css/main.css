@@ -383,7 +383,8 @@ body {
     padding: 0 4px;
   }
   .doc95 pre {
-    background: #000;
+    /* Nuxt UI's prose utilities would otherwise paint this light */
+    background: #000 !important;
     color: #c0c0c0;
     padding: 8px 10px;
     overflow-x: auto;

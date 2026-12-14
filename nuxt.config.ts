@@ -24,6 +24,17 @@ export default defineNuxtConfig({
     fallback: "light",
     storageKey: "retro-color-mode",
   },
+  content: {
+    build: {
+      markdown: {
+        // Code blocks are always light-on-black (see .doc95 pre).
+        highlight: {
+          theme: "material-theme-palenight",
+          langs: ["bash", "python"],
+        },
+      },
+    },
+  },
   runtimeConfig: {
     public: {
       // Impressum (legal notice) details — filled from .env at build time so the

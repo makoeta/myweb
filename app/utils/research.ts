@@ -28,7 +28,7 @@ export const PAPERS: Paper[] = [
     title: "In-Context Reinforcement Learning Experts",
     status: "done",
     description:
-      "A research paper on in-context reinforcement learning, built around the HALEX project.",
+      "A research paper on experts trained via in-context reinforcement learning, built around HALEX (Human-Auditable Learned EXperts).",
     to: "/projects/student/halex",
     cta: "see the HALEX project",
   },
