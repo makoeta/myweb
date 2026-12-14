@@ -3,7 +3,6 @@ defineProps<{
   label: string;
   to: string;
   icon: string;
-  tint?: string;
   external?: boolean;
 }>();
 </script>
@@ -15,10 +14,10 @@ defineProps<{
     class="desk-icon group flex w-20 flex-col items-center gap-1 p-1 text-center text-white outline-none"
   >
     <span class="relative">
-      <UIcon
+      <AppIcon
         :name="icon"
-        class="size-10 drop-shadow-[2px_2px_0_rgba(0,0,0,0.55)] group-focus-visible:opacity-70"
-        :style="{ color: tint || '#fff' }"
+        :size="48"
+        class="drop-shadow-[2px_2px_0_rgba(0,0,0,0.55)] group-focus-visible:opacity-70"
       />
       <!-- shortcut arrow for external links -->
       <span

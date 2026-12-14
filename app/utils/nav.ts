@@ -5,15 +5,14 @@ export interface NavProgram {
   /** file-ish name shown under desktop icons / in window titles */
   file: string;
   to: string;
+  /** AppIcon name, see public/icons */
   icon: string;
-  /** colour of the desktop icon glyph */
-  tint: string;
 }
 
 export const PROGRAMS: NavProgram[] = [
-  { label: "Projects", file: "Projects", to: "/projects", icon: "i-pixelarticons-folder", tint: "#ffd84a" },
-  { label: "Research", file: "Research.doc", to: "/research", icon: "i-pixelarticons-notes", tint: "#ffffff" },
-  { label: "Skills", file: "Skills.exe", to: "/skills", icon: "i-pixelarticons-sliders", tint: "#7fd7ff" },
-  { label: "Career", file: "Career.log", to: "/career", icon: "i-pixelarticons-briefcase", tint: "#e8b27a" },
-  { label: "Contact", file: "Contact", to: "/contact", icon: "i-pixelarticons-mail", tint: "#ffffff" },
+  { label: "Projects", file: "Projects", to: "/projects", icon: "folder" },
+  { label: "Research", file: "Research.doc", to: "/research", icon: "research" },
+  { label: "Skills", file: "Skills.exe", to: "/skills", icon: "skills" },
+  { label: "Career", file: "Career.log", to: "/career", icon: "career" },
+  { label: "Contact", file: "Contact", to: "/contact", icon: "contact" },
 ];

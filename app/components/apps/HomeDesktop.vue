@@ -13,31 +13,31 @@ const topics = [
   {
     to: "/projects",
     label: "Explore my projects",
-    icon: "i-pixelarticons-folder",
+    icon: "folder",
     blurb: "AI frameworks, web apps and self-hosting setups: things i built during my studies and in my free time.",
   },
   {
     to: "/career",
     label: "Where i've worked",
-    icon: "i-pixelarticons-briefcase",
+    icon: "career",
     blurb: "Working-student jobs on agentic AI and web development, tutoring deep learning, and my software engineering studies.",
   },
   {
     to: "/skills",
     label: "What i work with",
-    icon: "i-pixelarticons-sliders",
+    icon: "skills",
     blurb: "Python, TypeScript, Vue / Nuxt, PyTorch, Docker and the rest of my everyday stack.",
   },
   {
     to: "/research",
     label: "Research",
-    icon: "i-pixelarticons-notes",
+    icon: "research",
     blurb: "My theses and a research paper on in-context reinforcement learning.",
   },
   {
     to: "/contact",
     label: "Get in touch",
-    icon: "i-pixelarticons-mail",
+    icon: "contact",
     blurb: "Always happy to chat: reach me via e-mail, LinkedIn or GitHub.",
   },
 ];
@@ -74,7 +74,7 @@ const openCareer = () => router.push("/career");
     <RetroWindow
       v-if="!closed.has('welcome')"
       title="Welcome"
-      icon="i-pixelarticons-human"
+      icon="logo"
       class="lg:col-span-7"
       @close="closed.add('welcome')"
     >
@@ -86,7 +86,7 @@ const openCareer = () => router.push("/career");
             software developer &amp; master's student in software engineering
           </p>
         </div>
-        <UIcon name="i-pixelarticons-device-laptop" class="size-12 shrink-0 text-[#000080] max-sm:hidden" />
+        <AppIcon name="computer" :size="48" class="max-sm:hidden" />
       </div>
 
       <div class="grid gap-3 p-3 sm:grid-cols-[minmax(0,15rem)_1fr] sm:p-4">
@@ -100,7 +100,7 @@ const openCareer = () => router.push("/career");
               @focus="hovered = t"
               @blur="hovered = null"
             >
-              <UIcon :name="t.icon" class="size-5 shrink-0" />
+              <AppIcon :name="t.icon" :size="24" />
               <span class="truncate">{{ t.label }}</span>
             </NuxtLink>
           </li>
@@ -147,7 +147,7 @@ const openCareer = () => router.push("/career");
     <RetroWindow
       v-if="!closed.has('screensaver')"
       title="screensaver.scr"
-      icon="i-pixelarticons-monitor"
+      icon="computer"
       class="lg:col-span-5"
       :status="['Running', 'OpenGL']"
       @close="closed.add('screensaver')"
@@ -163,7 +163,7 @@ const openCareer = () => router.push("/career");
     <RetroWindow
       v-if="!closed.has('projects')"
       title="C:\Projects"
-      icon="i-pixelarticons-folder"
+      icon="folder"
       :menu="['File', 'Edit', 'View', 'Help']"
       class="lg:col-span-7"
       @close="closed.add('projects')"
@@ -171,7 +171,7 @@ const openCareer = () => router.push("/career");
       <div class="mb-1 flex items-center gap-2 text-xs">
         <span>Address</span>
         <span class="sunken flex-1 truncate px-1! text-[13px]">
-          <UIcon name="i-pixelarticons-folder" class="mr-1 -mb-0.5 size-3.5 text-[#c9a800]" />C:\Projects\featured
+          <AppIcon name="folder" class="mr-1.5 -mb-0.5 inline-block align-baseline" />C:\Projects\featured
         </span>
       </div>
       <div class="sunken p-2!">
@@ -191,7 +191,7 @@ const openCareer = () => router.push("/career");
       <RetroWindow
         v-if="jobs?.length && !closed.has('career')"
         title="Career.log"
-        icon="i-pixelarticons-briefcase"
+        icon="career"
         @close="closed.add('career')"
       >
         <div class="sunken max-h-60 overflow-auto p-0!">
@@ -231,7 +231,7 @@ const openCareer = () => router.push("/career");
       <RetroWindow
         v-if="!closed.has('research')"
         title="Research.doc"
-        icon="i-pixelarticons-notes"
+        icon="research"
         body-class="flex flex-col gap-3 p-2"
         @close="closed.add('research')"
       >

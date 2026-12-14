@@ -64,7 +64,7 @@ const year = new Date().getFullYear();
       aria-label="start menu"
     >
       <div
-        class="flex w-7 shrink-0 items-end justify-center pb-2"
+        class="flex w-7 shrink-0 flex-col items-center justify-end gap-1.5 pb-1.5"
         style="background: linear-gradient(0deg, #000080, #1084d0)"
       >
         <span
@@ -72,15 +72,16 @@ const year = new Date().getFullYear();
         >
           <span class="text-white">MaxOS</span> 98
         </span>
+        <AppIcon name="logo" :size="24" />
       </div>
       <ul class="flex flex-1 flex-col py-1 text-sm">
-        <li v-for="p in [{ label: 'Home', to: '/', icon: 'i-pixelarticons-home', tint: '#000' }, ...PROGRAMS]" :key="p.to">
+        <li v-for="p in [{ label: 'Home', to: '/', icon: 'computer' }, ...PROGRAMS]" :key="p.to">
           <NuxtLink
             :to="p.to"
             role="menuitem"
             class="flex items-center gap-3 px-2 py-1.5 hover:bg-[#000080] hover:text-white focus-visible:bg-[#000080] focus-visible:text-white focus-visible:outline-none"
           >
-            <UIcon :name="p.icon" class="size-6" />
+            <AppIcon :name="p.icon" :size="24" />
             {{ p.label }}
           </NuxtLink>
         </li>
@@ -93,7 +94,7 @@ const year = new Date().getFullYear();
             role="menuitem"
             class="flex items-center gap-3 px-2 py-1.5 hover:bg-[#000080] hover:text-white focus-visible:bg-[#000080] focus-visible:text-white focus-visible:outline-none"
           >
-            <UIcon :name="s.icon" class="size-5 mx-0.5" />
+            <AppIcon :name="s.label.toLowerCase()" :size="24" />
             {{ s.label }}
           </a>
         </li>
@@ -104,7 +105,7 @@ const year = new Date().getFullYear();
             role="menuitem"
             class="flex items-center gap-3 px-2 py-1.5 hover:bg-[#000080] hover:text-white focus-visible:bg-[#000080] focus-visible:text-white focus-visible:outline-none"
           >
-            <UIcon name="i-pixelarticons-info-box" class="size-6" />
+            <AppIcon name="impressum" :size="24" />
             Impressum
           </NuxtLink>
         </li>
@@ -120,9 +121,8 @@ const year = new Date().getFullYear();
       aria-label="start menu"
       @click="open = !open"
     >
-      <span class="grid size-4 grid-cols-2 gap-px -skew-y-6" aria-hidden="true">
-        <i class="bg-[#f25022]" /><i class="bg-[#7fba00]" /><i class="bg-[#00a4ef]" /><i class="bg-[#ffb900]" />
-      </span>
+      <!-- the MaxOS logo: a little ringed planet, matching the starry wallpaper -->
+      <AppIcon name="logo" />
       <span>Start</span>
     </button>
 
@@ -142,7 +142,7 @@ const year = new Date().getFullYear();
         :title="t.label"
         @click="toggle(t.path)"
       >
-        <UIcon :name="t.icon" class="size-4 shrink-0" />
+        <AppIcon :name="t.icon" />
         <span class="truncate" :class="{ 'max-sm:hidden': !t.focused }">{{ t.label }}</span>
       </button>
     </nav>
@@ -160,7 +160,7 @@ const year = new Date().getFullYear();
         :aria-label="s.label"
         class="max-sm:hidden"
       >
-        <UIcon :name="s.icon" class="size-3.5" />
+        <AppIcon :name="s.label.toLowerCase()" />
       </a>
       <span class="tabular-nums">{{ time }}</span>
     </div>

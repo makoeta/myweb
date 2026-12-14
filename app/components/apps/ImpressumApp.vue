@@ -43,7 +43,7 @@ const reveal = () => {
 <template>
   <RetroWindow
     title="Impressum.txt - Notepad"
-    icon="i-pixelarticons-info-box"
+    icon="impressum"
     :menu="['File', 'Edit', 'Search', 'Help']"
   >
     <section class="sunken flex flex-col gap-6 px-4! py-4! sm:px-6!">

@@ -8,11 +8,11 @@ const { close } = useDesktop();
 <template>
   <RetroWindow
     title="Contact"
-    icon="i-pixelarticons-mail"
+    icon="contact"
     body-class="p-4"
   >
     <div class="flex gap-4">
-      <UIcon name="i-pixelarticons-message" class="size-12 shrink-0 text-[#000080]" />
+      <AppIcon name="contact" :size="48" />
       <div class="flex flex-col gap-1">
         <h1 class="pixel text-xl font-bold">Get in touch</h1>
         <p class="text-[13px]">feel free to reach out — i'm always happy to chat.</p>

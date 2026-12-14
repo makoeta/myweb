@@ -16,7 +16,7 @@ const { data: jobs } = await useAsyncData(
 <template>
   <RetroWindow
     title="Career.log - Notepad"
-    icon="i-pixelarticons-briefcase"
+    icon="career"
     :menu="['File', 'Edit', 'Search', 'Help']"
     :status="['my professional path so far', `${jobs?.length ?? 0} entries`]"
   >

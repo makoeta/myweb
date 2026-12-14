@@ -76,11 +76,11 @@ const { close } = useDesktop();
 <template>
   <RetroWindow
     title="Skills.exe - System Properties"
-    icon="i-pixelarticons-sliders"
+    icon="skills"
     body-class="p-2 sm:p-3"
   >
     <div class="mb-3 flex items-center gap-3">
-      <UIcon name="i-pixelarticons-device-laptop" class="size-10 shrink-0 text-[#000080]" />
+      <AppIcon name="skills" :size="48" />
       <div>
         <h1 class="pixel text-xl font-bold">Things i work with</h1>
         <p class="text-[13px]">the core of my stack — the tools i reach for most.</p>

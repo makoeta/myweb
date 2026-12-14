@@ -53,23 +53,22 @@ function desktopFocus() {
           :label="p.file"
           :to="p.to"
           :icon="p.icon"
-          :tint="p.tint"
         />
         <DesktopIcon
           label="GitHub"
           :to="SOCIALS.github"
-          icon="i-pixelarticons-github"
+          icon="github"
           external
           class="max-lg:hidden"
         />
         <DesktopIcon
           label="LinkedIn"
           :to="SOCIALS.linkedin"
-          icon="i-pixelarticons-linkedin"
-          tint="#7fd7ff"
+          icon="linkedin"
           external
           class="max-lg:hidden"
         />
+        <DesktopIcon label="Impressum.txt" to="/impressum" icon="impressum" />
       </nav>
 
       <!-- desktop widgets; on phones only while no app window is focused -->

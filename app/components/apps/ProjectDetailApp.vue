@@ -20,7 +20,7 @@ const { data: doc } = await useAsyncData(
   <RetroWindow
     v-if="doc"
     :title="`${doc.title} - Notepad`"
-    icon="i-pixelarticons-script"
+    icon="script"
     :menu="['File', 'Edit', 'Search', 'Help']"
     :status="[doc.tags?.join(', ') || 'project', doc.date ?? '']"
   >

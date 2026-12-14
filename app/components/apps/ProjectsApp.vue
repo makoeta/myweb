@@ -10,7 +10,7 @@ const folders = [
 <template>
   <RetroWindow
     title="C:\Projects"
-    icon="i-pixelarticons-folder"
+    icon="folder"
     :menu="['File', 'Edit', 'View', 'Favorites', 'Help']"
     :status="['a selection of things i have built', 'My Computer']"
   >
@@ -21,7 +21,7 @@ const folders = [
     <div class="sunken flex flex-col gap-6 p-3!">
       <section v-for="f in folders" :key="f.path" class="flex flex-col gap-2">
         <h1 class="flex items-center gap-2 border-b border-[#808080] pb-1">
-          <UIcon name="i-pixelarticons-folder" class="size-5 text-[#c9a800]" />
+          <AppIcon name="folder" :size="24" />
           <span class="pixel flex-1 text-lg font-semibold">{{ f.title }}</span>
           <NuxtLink :to="`/projects/${f.path}`" class="link95 text-xs">open folder</NuxtLink>
         </h1>

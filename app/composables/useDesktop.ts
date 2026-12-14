@@ -32,7 +32,7 @@ export interface AppInfo {
 
 export function resolveApp(path: string): AppInfo | null {
   if (path === "/projects") {
-    return { component: ProjectsApp, props: {}, width: 900, label: "C:\\Projects", icon: "i-pixelarticons-folder" };
+    return { component: ProjectsApp, props: {}, width: 900, label: "C:\\Projects", icon: "folder" };
   }
   const folder = path.match(/^\/projects\/(student|personal)$/);
   if (folder) {
@@ -41,7 +41,7 @@ export function resolveApp(path: string): AppInfo | null {
       props: { kind: folder[1] },
       width: 880,
       label: folder[1] === "student" ? "Student projects" : "Personal projects",
-      icon: "i-pixelarticons-folder",
+      icon: "folder",
     };
   }
   if (path.startsWith("/projects/")) {
@@ -50,15 +50,15 @@ export function resolveApp(path: string): AppInfo | null {
       props: { path },
       width: 820,
       label: path.split("/").pop() ?? "project",
-      icon: "i-pixelarticons-script",
+      icon: "script",
     };
   }
   const simple: Record<string, Omit<AppInfo, "props">> = {
-    "/research": { component: ResearchApp, width: 720, label: "Research", icon: "i-pixelarticons-notes" },
-    "/skills": { component: SkillsApp, width: 640, label: "Skills", icon: "i-pixelarticons-sliders" },
-    "/career": { component: CareerApp, width: 760, label: "Career", icon: "i-pixelarticons-briefcase" },
-    "/contact": { component: ContactApp, width: 440, label: "Contact", icon: "i-pixelarticons-mail" },
-    "/impressum": { component: ImpressumApp, width: 620, label: "Impressum", icon: "i-pixelarticons-info-box" },
+    "/research": { component: ResearchApp, width: 720, label: "Research", icon: "research" },
+    "/skills": { component: SkillsApp, width: 640, label: "Skills", icon: "skills" },
+    "/career": { component: CareerApp, width: 760, label: "Career", icon: "career" },
+    "/contact": { component: ContactApp, width: 440, label: "Contact", icon: "contact" },
+    "/impressum": { component: ImpressumApp, width: 620, label: "Impressum", icon: "impressum" },
   };
   const app = simple[path];
   return app ? { ...app, props: {} } : null;

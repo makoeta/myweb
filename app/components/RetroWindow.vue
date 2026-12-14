@@ -134,7 +134,7 @@ function close() {
       @pointercancel="onPointerUp"
       @dblclick="reset"
     >
-      <UIcon v-if="icon" :name="icon" class="size-4 shrink-0" />
+      <AppIcon v-if="icon" :name="icon" />
       <h2 class="win-title-text">{{ title }}</h2>
       <button
         type="button"
