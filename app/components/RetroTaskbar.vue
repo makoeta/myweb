@@ -121,7 +121,7 @@ const year = new Date().getFullYear();
       aria-label="start menu"
       @click="open = !open"
     >
-      <!-- the makoetaOS logo: a little ringed planet, matching the starry wallpaper -->
+      <!-- the makoetaOS logo: a little ringed planet -->
       <AppIcon name="logo" />
       <span>Start</span>
     </button>

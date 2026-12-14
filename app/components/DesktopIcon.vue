@@ -30,7 +30,7 @@ defineProps<{
       </span>
     </span>
     <span
-      class="px-1 text-xs leading-tight [text-shadow:1px_1px_0_#000] group-focus-visible:bg-[#000080] group-focus-visible:outline group-focus-visible:outline-dotted group-focus-visible:outline-white group-hover:bg-[#000080]/80"
+      class="px-1 text-xs leading-tight [text-shadow:1px_1px_0_#000,-1px_0_0_#000,1px_0_0_#000,0_-1px_0_#000,0_1px_0_#000] group-focus-visible:bg-[#000080] group-focus-visible:outline group-focus-visible:outline-dotted group-focus-visible:outline-white group-hover:bg-[#000080]/80"
     >
       {{ label }}
     </span>

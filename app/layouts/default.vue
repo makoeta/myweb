@@ -38,7 +38,7 @@ function desktopFocus() {
 <template>
   <div
     class="desktop relative min-h-dvh pb-14"
-    :style="{ '--wallpaper': `url(${withBase('/wallpaper-stars.png')})` }"
+    :style="{ '--wallpaper': `url(${withBase('/wallpaper-shire.png')})` }"
   >
     <div class="flex gap-4 p-3 max-lg:flex-col lg:p-4">
       <!-- desktop icons: a column on wide screens; on phones a row, home only -->
