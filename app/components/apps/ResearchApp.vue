@@ -19,7 +19,6 @@ const PROGRESS: Record<ResearchStatus, number> = { done: 100, ongoing: 55, plann
   <RetroWindow
     title="Research.doc - WordPad"
     icon="research"
-    :menu="['File', 'Edit', 'View', 'Insert', 'Format', 'Help']"
     :status="['my scientific work — theses and research papers', `${papers.length} items`]"
   >
     <div class="sunken flex flex-col gap-2 px-4! py-4! sm:px-6!">

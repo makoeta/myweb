@@ -70,7 +70,7 @@ const year = new Date().getFullYear();
         <span
           class="pixel text-lg font-bold whitespace-nowrap text-[#c0c0c0] [writing-mode:vertical-rl] rotate-180"
         >
-          <span class="text-white">MaxOS</span> 98
+          <span class="text-white">makoetaOS</span> 2001
         </span>
         <AppIcon name="logo" :size="24" />
       </div>
@@ -121,7 +121,7 @@ const year = new Date().getFullYear();
       aria-label="start menu"
       @click="open = !open"
     >
-      <!-- the MaxOS logo: a little ringed planet, matching the starry wallpaper -->
+      <!-- the makoetaOS logo: a little ringed planet, matching the starry wallpaper -->
       <AppIcon name="logo" />
       <span>Start</span>
     </button>

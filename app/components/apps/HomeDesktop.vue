@@ -1,6 +1,6 @@
 <script setup lang="ts">
-// The desktop "widgets" (welcome, screensaver, featured projects, career,
-// research). Always mounted under the app windows, see layouts/default.vue.
+// The desktop "widgets" (welcome, featured projects, studies,
+// career, research). Always mounted under the app windows, see layouts/default.vue.
 import ProjectDisplay from "~/components/projectDisplay.vue";
 import { SOCIAL_LINKS } from "~/utils/site";
 import { RESEARCH_STATUS_META, type ResearchStatus } from "~/utils/research";
@@ -57,6 +57,21 @@ const { data: jobs } = await useAsyncData(
   }
 );
 
+const { data: studies } = await useAsyncData(
+  "home-studies",
+  () => queryCollection("career").where("type", "=", "education").order("start", "DESC").all(),
+  {
+    getCachedData: (key, nuxtApp) =>
+      nuxtApp.payload.data[key] ?? nuxtApp.static.data[key],
+  }
+);
+
+// the two log windows: same table, different entries
+const logs = computed(() => [
+  { id: "studies", title: "Studies.log", columns: ["Degree", "University", "Period"], entries: studies.value ?? [], summary: "my studies" },
+  { id: "career", title: "Career.log", columns: ["Role", "Company", "Period"], entries: jobs.value ?? [], summary: `${jobs.value?.length ?? 0} recent entries` },
+]);
+
 const { data: research } = await useAsyncData(
   "research",
   () => queryCollection("research").first(),
@@ -73,169 +88,152 @@ const PROGRESS: Record<ResearchStatus, number> = { done: 100, ongoing: 55, plann
 // windows closed on the desktop this visit (a reload brings them back)
 const closed = reactive(new Set<string>());
 
-// rows in the Career.log window open the full career page
+// rows in the log windows open the full career page
 const router = useRouter();
 const openCareer = () => router.push("/career");
 </script>
 
 <template>
   <div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-12">
-    <!-- welcome -->
-    <RetroWindow
-      v-if="!closed.has('welcome')"
-      title="Welcome"
-      icon="logo"
-      class="lg:col-span-7"
-      @close="closed.add('welcome')"
-    >
-      <!-- header band -->
-      <div class="flex items-center gap-4 border-b border-[#808080] bg-white px-4 py-3 shadow-[0_1px_0_#fff] sm:px-5">
-        <div class="min-w-0 flex-1">
-          <h1 class="pixel text-3xl leading-tight font-bold sm:text-4xl">Hi, I'm Max.</h1>
-          <p class="mt-1 text-[13px] text-[#404040]">
-            software developer &amp; master's student in software engineering
-          </p>
-        </div>
-        <AppIcon name="computer" :size="48" class="max-sm:hidden" />
-      </div>
-
-      <div class="grid gap-3 p-3 sm:grid-cols-[minmax(0,15rem)_1fr] sm:p-4">
-        <!-- topics -->
-        <ul class="flex flex-col" @mouseleave="hovered = null">
-          <li v-for="t in topics" :key="t.to">
-            <NuxtLink
-              :to="t.to"
-              class="topic flex items-center gap-2.5 px-2 py-1.5 text-[13px] outline-none"
-              @mouseenter="hovered = t"
-              @focus="hovered = t"
-              @blur="hovered = null"
-            >
-              <AppIcon :name="t.icon" :size="24" />
-              <span class="truncate">{{ t.label }}</span>
-            </NuxtLink>
-          </li>
-        </ul>
-
-        <!-- blurb -->
-        <div class="sunken flex min-h-36 flex-col gap-2 px-3! py-2.5! text-[13px] leading-relaxed">
-          <template v-if="hovered">
-            <p class="pixel text-base font-semibold">{{ hovered.label }}</p>
-            <p>{{ hovered.blurb }}</p>
-            <p class="mt-auto text-xs text-[#404040]">Click to open.</p>
-          </template>
-          <template v-else>
-            <p>
-              I'm studying software engineering at Hochschule Heilbronn and build
-              <b>web apps</b>, <b>agentic systems</b> and <b>AI projects</b>.
-            </p>
-            <p>Pick a topic on the left to get started, or just poke around the desktop.</p>
-          </template>
-        </div>
-      </div>
-
-      <hr class="hr95 mx-3 my-0" />
-
-      <div class="flex flex-wrap items-center gap-2 p-3">
-        <a
-          v-for="s in socials"
-          :key="s.label"
-          :href="s.to"
-          target="_blank"
-          rel="noopener"
-          :aria-label="s.label"
-          class="btn95 min-w-0! px-2!"
-        >
-          <UIcon :name="s.icon" class="size-4" />
-        </a>
-        <MailButton class="min-w-0! px-2!" />
-        <span class="flex-1" />
-        <button type="button" class="btn95" @click="closed.add('welcome')">Close</button>
-      </div>
-    </RetroWindow>
-
-    <!-- 3d screensaver -->
-    <RetroWindow
-      v-if="!closed.has('screensaver')"
-      title="screensaver.scr"
-      icon="computer"
-      class="lg:col-span-5"
-      :status="['Running', 'OpenGL']"
-      @close="closed.add('screensaver')"
-    >
-      <div class="sunken relative h-56 overflow-hidden bg-black! sm:h-72 lg:h-[19.5rem]">
-        <ClientOnly>
-          <HeroThree color="#33ff99" />
-        </ClientOnly>
-      </div>
-    </RetroWindow>
-
-    <!-- projects explorer -->
-    <RetroWindow
-      v-if="!closed.has('projects')"
-      title="C:\Projects"
-      icon="folder"
-      :menu="['File', 'Edit', 'View', 'Help']"
-      class="lg:col-span-7"
-      @close="closed.add('projects')"
-    >
-      <div class="mb-1 flex items-center gap-2 text-xs">
-        <span>Address</span>
-        <span class="sunken flex-1 truncate px-1! text-[13px]">
-          <AppIcon name="folder" class="mr-1.5 -mb-0.5 inline-block align-baseline" />C:\Projects\featured
-        </span>
-      </div>
-      <div class="sunken p-2!">
-        <div class="grid w-full grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          <ProjectDisplay collection-name="studentProject" :limit="3" bare />
-          <ProjectDisplay collection-name="personalProject" :limit="1" bare />
-        </div>
-      </div>
-      <template #status>
-        <span class="flex-1">featured projects</span>
-        <NuxtLink to="/projects" class="link95">Show all…</NuxtLink>
-      </template>
-    </RetroWindow>
-
-    <div class="flex flex-col gap-4 lg:col-span-5">
-      <!-- career -->
+    <div class="flex min-w-0 flex-col gap-4 lg:col-span-7">
+      <!-- welcome -->
       <RetroWindow
-        v-if="jobs?.length && !closed.has('career')"
-        title="Career.log"
-        icon="career"
-        @close="closed.add('career')"
+        v-if="!closed.has('welcome')"
+        title="Welcome"
+        icon="logo"
+        @close="closed.add('welcome')"
       >
-        <div class="sunken max-h-60 overflow-auto p-0!">
-          <table class="list95">
-            <thead>
-              <tr>
-                <th>Role</th>
-                <th>Company</th>
-                <th>Period</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr
-                v-for="job in jobs"
-                :key="job.path"
-                class="cursor-pointer"
-                tabindex="0"
-                @click="openCareer()"
-                @keydown.enter="openCareer()"
+        <!-- header band -->
+        <div class="flex items-center gap-4 border-b border-[#808080] bg-white px-4 py-3 shadow-[0_1px_0_#fff] sm:px-5">
+          <div class="min-w-0 flex-1">
+            <h1 class="pixel text-3xl leading-tight font-bold sm:text-4xl">Hi, I'm Max.</h1>
+            <p class="mt-1 text-[13px] text-[#404040]">
+              software developer &amp; master's student in software engineering
+            </p>
+          </div>
+          <AppIcon name="computer" :size="48" class="max-sm:hidden" />
+        </div>
+
+        <div class="grid gap-3 p-3 sm:grid-cols-[minmax(0,15rem)_1fr] sm:p-4">
+          <!-- topics -->
+          <ul class="flex flex-col" @mouseleave="hovered = null">
+            <li v-for="t in topics" :key="t.to">
+              <NuxtLink
+                :to="t.to"
+                class="topic flex items-center gap-2.5 px-2 py-1.5 text-[13px] outline-none"
+                @mouseenter="hovered = t"
+                @focus="hovered = t"
+                @blur="hovered = null"
               >
-                <td>{{ job.role }}</td>
-                <td>{{ job.company }}</td>
-                <td class="text-muted95 whitespace-nowrap">
-                  {{ job.start }} – {{ job.current ? "now" : job.end }}
-                </td>
-              </tr>
-            </tbody>
-          </table>
+                <AppIcon :name="t.icon" :size="24" />
+                <span class="truncate">{{ t.label }}</span>
+              </NuxtLink>
+            </li>
+          </ul>
+
+          <!-- blurb -->
+          <div class="sunken flex min-h-36 flex-col gap-2 px-3! py-2.5! text-[13px] leading-relaxed">
+            <template v-if="hovered">
+              <p class="pixel text-base font-semibold">{{ hovered.label }}</p>
+              <p>{{ hovered.blurb }}</p>
+              <p class="mt-auto text-xs text-[#404040]">Click to open.</p>
+            </template>
+            <template v-else>
+              <p>
+                I'm studying software engineering at Hochschule Heilbronn and build
+                <b>web apps</b>, <b>agentic systems</b> and <b>AI projects</b>.
+              </p>
+              <p>Pick a topic on the left to get started, or just poke around the desktop.</p>
+            </template>
+          </div>
+        </div>
+
+        <hr class="hr95 mx-3 my-0" />
+
+        <div class="flex flex-wrap items-center gap-2 p-3">
+          <a
+            v-for="s in socials"
+            :key="s.label"
+            :href="s.to"
+            target="_blank"
+            rel="noopener"
+            :aria-label="s.label"
+            class="btn95 min-w-0! px-2!"
+          >
+            <UIcon :name="s.icon" class="size-4" />
+          </a>
+          <MailButton class="min-w-0! px-2!" />
+          <span class="flex-1" />
+          <button type="button" class="btn95" @click="closed.add('welcome')">Close</button>
+        </div>
+      </RetroWindow>
+
+      <!-- projects explorer -->
+      <RetroWindow
+        v-if="!closed.has('projects')"
+        title="C:\Projects"
+        icon="folder"
+        @close="closed.add('projects')"
+      >
+        <div class="mb-1 flex items-center gap-2 text-xs">
+          <span>Address</span>
+          <span class="sunken flex-1 truncate px-1! text-[13px]">
+            <AppIcon name="folder" class="mr-1.5 -mb-0.5 inline-block align-baseline" />C:\Projects\featured
+          </span>
+        </div>
+        <div class="sunken p-2!">
+          <div class="grid w-full grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <ProjectDisplay collection-name="studentProject" :limit="3" bare />
+            <ProjectDisplay collection-name="personalProject" :limit="1" bare />
+          </div>
         </div>
         <template #status>
-          <span class="flex-1">{{ jobs.length }} recent entries</span>
-          <NuxtLink to="/career" class="link95">Open log…</NuxtLink>
+          <span class="flex-1">featured projects</span>
+          <NuxtLink to="/projects" class="link95">Show all…</NuxtLink>
         </template>
       </RetroWindow>
+    </div>
+
+    <div class="flex min-w-0 flex-col gap-4 lg:col-span-5">
+      <!-- studies + career -->
+      <template v-for="log in logs" :key="log.id">
+        <RetroWindow
+          v-if="log.entries.length && !closed.has(log.id)"
+          :title="log.title"
+          icon="career"
+          @close="closed.add(log.id)"
+        >
+          <div class="sunken max-h-60 overflow-auto p-0!">
+            <table class="list95">
+              <thead>
+                <tr>
+                  <th v-for="c in log.columns" :key="c">{{ c }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  v-for="entry in log.entries"
+                  :key="entry.path"
+                  class="cursor-pointer"
+                  tabindex="0"
+                  @click="openCareer()"
+                  @keydown.enter="openCareer()"
+                >
+                  <td>{{ entry.role }}</td>
+                  <td>{{ entry.company }}</td>
+                  <td class="text-muted95 whitespace-nowrap">
+                    {{ entry.start }} – {{ entry.current ? "now" : entry.end }}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <template #status>
+            <span class="flex-1">{{ log.summary }}</span>
+            <NuxtLink to="/career" class="link95">Open log…</NuxtLink>
+          </template>
+        </RetroWindow>
+      </template>
 
       <!-- research -->
       <RetroWindow

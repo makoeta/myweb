@@ -6,11 +6,11 @@ papers:
     to: /contact
     cta: contact me for more information
   - kind: Research Paper
-    title: In-Context Reinforcement Learning Experts
-    status: ongoing
-    description: An ongoing research paper on in-context reinforcement learning, built around the FastICLE project.
-    to: /projects/student/fasticle
-    cta: see the FastICLE project
+    title: HALEX
+    status: done
+    description: A research paper on experts trained via in-context reinforcement learning, built around HALEX (Human-Auditable Learned EXperts).
+    to: /projects/student/halex
+    cta: see the HALEX project
   - kind: Master Thesis
     title: Master Thesis
     status: planned

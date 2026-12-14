@@ -134,24 +134,6 @@ body {
     margin-left: 2px;
   }
 
-  .win-menubar {
-    display: flex;
-    gap: 2px;
-    padding: 2px 0;
-    font-size: 13px;
-  }
-  .win-menubar > * {
-    padding: 1px 7px;
-    cursor: default;
-  }
-  .win-menubar > *:hover {
-    background: var(--w-navy);
-    color: #fff;
-  }
-  .win-menubar u {
-    text-decoration-thickness: 1px;
-  }
-
   .win-statusbar {
     display: flex;
     gap: 2px;
@@ -401,7 +383,8 @@ body {
     padding: 0 4px;
   }
   .doc95 pre {
-    background: #000;
+    /* Nuxt UI's prose utilities would otherwise paint this light */
+    background: #000 !important;
     color: #c0c0c0;
     padding: 8px 10px;
     overflow-x: auto;
