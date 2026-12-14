@@ -19,7 +19,8 @@ const openMail = () => {
 </script>
 
 <template>
-  <UButton icon="i-lucide-mail" aria-label="email" @click="openMail">
+  <button type="button" class="btn95" aria-label="email" @click="openMail">
+    <UIcon name="i-pixelarticons-mail" class="size-4 shrink-0" />
     <slot />
-  </UButton>
+  </button>
 </template>

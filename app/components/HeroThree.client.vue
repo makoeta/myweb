@@ -5,6 +5,9 @@ import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 
+// Optional fixed colour (any CSS colour); defaults to the theme's --ui-primary.
+const props = defineProps<{ color?: string }>();
+
 const container = ref<HTMLDivElement | null>(null);
 const colorMode = useColorMode();
 
@@ -41,7 +44,8 @@ function themeColor(): THREE.Color {
   // Nuxt UI exposes --ui-primary as oklch(), which THREE.Color can't parse.
   // Let the browser resolve it to rgb() via a probe element instead.
   const probe = document.createElement("span");
-  probe.style.cssText = "color:var(--ui-primary);display:none";
+  probe.style.cssText = "display:none";
+  probe.style.color = props.color || "var(--ui-primary)";
   document.body.appendChild(probe);
   const resolved = getComputedStyle(probe).color;
   probe.remove();

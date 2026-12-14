@@ -33,42 +33,32 @@ const { data: page } = await useAsyncData(
 </script>
 
 <template>
-  <!-- `bare` skips the own grid wrapper (a fragment root) so a parent can
-  lay multiple ProjectDisplay instances out in one shared grid. -->
-  <div v-if="!bare" class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
-    <UBlogPost
+  <!-- `bare` makes the wrapper `display: contents`, so the tiles join a
+  parent's grid (e.g. the landing page combining student + personal). -->
+  <div :class="bare ? 'contents' : 'grid w-full grid-cols-1 gap-3 sm:grid-cols-2'">
+    <NuxtLink
       v-for="post in page"
       :key="post.path"
-      :title="post.title"
-      :description="post.description"
-      :image="post.image ? withBase(post.image) : undefined"
-      :badge="post.tags?.[0]"
       :to="post.path"
-      variant="subtle"
-      class="w-full"
-      :ui="{
-        header: 'bg-default',
-        image: 'object-fill object-center',
-        description: 'text-xs',
-      }"
-    />
+      class="project-tile group flex flex-col gap-2 p-2 outline-none"
+    >
+      <span class="sunken block aspect-video overflow-hidden">
+        <img
+          :src="withBase(post.image || '/placeholder.svg')"
+          :alt="post.title"
+          loading="lazy"
+          class="size-full object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+        />
+      </span>
+      <span class="flex items-start justify-between gap-2">
+        <span class="pixel px-1 font-semibold group-hover:bg-[#000080] group-hover:text-white group-focus-visible:bg-[#000080] group-focus-visible:text-white">
+          {{ post.title }}
+        </span>
+        <span v-if="post.tags?.[0]" class="chip95 shrink-0">{{ post.tags[0] }}</span>
+      </span>
+      <span v-if="post.description" class="line-clamp-2 px-1 text-xs text-[#404040]">
+        {{ post.description }}
+      </span>
+    </NuxtLink>
   </div>
-  <template v-else>
-    <UBlogPost
-      v-for="post in page"
-      :key="post.path"
-      :title="post.title"
-      :description="post.description"
-      :image="post.image ? withBase(post.image) : undefined"
-      :badge="post.tags?.[0]"
-      :to="post.path"
-      variant="subtle"
-      class="w-full"
-      :ui="{
-        header: 'bg-default',
-        image: 'object-fill object-center',
-        description: 'text-xs',
-      }"
-    />
-  </template>
 </template>

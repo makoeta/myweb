@@ -12,6 +12,13 @@ export default defineNuxtConfig({
     "@nuxt/ui",
   ],
   pages: true,
+  // The retro desktop theme is light-only. A fresh storage key drops any
+  // "dark" choice saved by the old theme switcher.
+  colorMode: {
+    preference: "light",
+    fallback: "light",
+    storageKey: "retro-color-mode",
+  },
   runtimeConfig: {
     public: {
       // Impressum (legal notice) details — filled from .env at build time so the

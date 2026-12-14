@@ -1,21 +1,431 @@
-@import url("https://fonts.googleapis.com/css2?family=Jersey+10&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=VT323&display=swap");
 @import "tailwindcss";
 @import "@nuxt/ui";
 
-body {
-  font-family: "JetBrains Mono", monospace;
-  font-weight: 400;
-  font-style: normal;
-  line-height: 1.2;
-  font-size: 20pt;
-}
+/* ───────────────────────── retro desktop theme ─────────────────────────
+   A Windows 95/98-style look: teal desktop, grey bevelled windows with navy
+   title bars, a taskbar with a start menu. The bevels are the classic 4-line
+   box-shadow stacks (white/silver highlight, grey/black shadow). */
 
 :root {
-  --reka-navigation-menu-viewport-width: auto; /* Oder eine feste Breite wie 300px */
+  --w-desktop: #008080;
+  --w-face: #c0c0c0;
+  --w-light: #dfdfdf;
+  --w-hi: #ffffff;
+  --w-shadow: #808080;
+  --w-dark: #0a0a0a;
+  --w-navy: #000080;
+  --w-title-a: #000080;
+  --w-title-b: #1084d0;
+  --w-link: #0000ee;
+
+  --w-font: Tahoma, Verdana, "Segoe UI", "DejaVu Sans", sans-serif;
+  --w-pixel: "Pixelify Sans", var(--w-font);
+  --w-mono: "VT323", ui-monospace, monospace;
+
+  --w-raised:
+    inset -1px -1px var(--w-dark), inset 1px 1px var(--w-light),
+    inset -2px -2px var(--w-shadow), inset 2px 2px var(--w-hi);
+  --w-pressed:
+    inset -1px -1px var(--w-hi), inset 1px 1px var(--w-dark),
+    inset -2px -2px var(--w-light), inset 2px 2px var(--w-shadow);
+  --w-sunken:
+    inset -1px -1px var(--w-hi), inset 1px 1px var(--w-shadow),
+    inset -2px -2px var(--w-light), inset 2px 2px var(--w-dark);
+  --w-thin-sunken: inset -1px -1px var(--w-hi), inset 1px 1px var(--w-shadow);
+
+  /* square everything Nuxt UI still renders, and tint its primary navy */
+  --ui-radius: 0;
+  --ui-primary: var(--w-navy);
+  --ui-bg: var(--w-face);
+  --ui-text: #000;
+  --ui-text-muted: #404040;
+  --reka-navigation-menu-viewport-width: auto;
 }
 
-/* pure black dark mode instead of the default dark-gray/blue */
-.dark {
-  --ui-bg: var(--color-black);
-  --ui-bg-muted: var(--color-neutral-950);
+html,
+body {
+  background: var(--w-desktop);
+}
+
+body {
+  font-family: var(--w-font);
+  font-size: 14px;
+  line-height: 1.45;
+  color: #000;
+  -webkit-font-smoothing: none;
+}
+
+::selection {
+  background: var(--w-navy);
+  color: #fff;
+}
+
+/* component classes live in the components layer so Tailwind utilities
+   (e.g. `max-md:hidden` on a `.btn95`) can still override them */
+@layer components {
+  /* desktop wallpaper: flat teal with a very faint dither so it isn't dead flat */
+  .desktop {
+    background-color: var(--w-desktop);
+    background-image: radial-gradient(rgb(0 0 0 / 0.07) 1px, transparent 1px);
+    background-size: 3px 3px;
+  }
+
+  /* ── windows ── */
+  .win {
+    background: var(--w-face);
+    box-shadow: var(--w-raised);
+    padding: 3px;
+  }
+
+  .win-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 22px;
+    padding: 0 3px 0 4px;
+    background: linear-gradient(90deg, var(--w-title-a), var(--w-title-b));
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    user-select: none;
+  }
+  .win-title.is-inactive {
+    background: linear-gradient(90deg, #808080, #b5b5b5);
+    color: #dfdfdf;
+  }
+  .win-title-text {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .win-ctrl {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 14px;
+    background: var(--w-face);
+    box-shadow: var(--w-raised);
+    color: #000;
+    flex-shrink: 0;
+  }
+  .win-ctrl:active {
+    box-shadow: var(--w-pressed);
+  }
+  .win-ctrl + .win-ctrl.is-close {
+    margin-left: 2px;
+  }
+
+  .win-menubar {
+    display: flex;
+    gap: 2px;
+    padding: 2px 0;
+    font-size: 13px;
+  }
+  .win-menubar > * {
+    padding: 1px 7px;
+    cursor: default;
+  }
+  .win-menubar > *:hover {
+    background: var(--w-navy);
+    color: #fff;
+  }
+  .win-menubar u {
+    text-decoration-thickness: 1px;
+  }
+
+  .win-statusbar {
+    display: flex;
+    gap: 2px;
+    margin-top: 2px;
+    font-size: 12px;
+  }
+  .win-statusbar > * {
+    box-shadow: var(--w-thin-sunken);
+    padding: 2px 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ── controls ── */
+  .btn95 {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 75px;
+    min-height: 26px;
+    padding: 3px 12px;
+    background: var(--w-face);
+    box-shadow: var(--w-raised);
+    color: #000;
+    font-family: var(--w-font);
+    font-size: 13px;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .btn95:active,
+  .btn95.is-pressed {
+    box-shadow: var(--w-pressed);
+  }
+  .btn95:active > * {
+    transform: translate(1px, 1px);
+  }
+  .btn95:focus-visible {
+    outline: 1px dotted #000;
+    outline-offset: -5px;
+  }
+  .btn95.is-default {
+    box-shadow:
+      0 0 0 1px #000,
+      var(--w-raised);
+  }
+
+  .sunken {
+    background: #fff;
+    box-shadow: var(--w-sunken);
+    padding: 2px;
+  }
+
+  .groupbox {
+    position: relative;
+    border: 1px solid var(--w-shadow);
+    box-shadow: 1px 1px 0 var(--w-hi), inset 1px 1px 0 var(--w-hi);
+    padding: 14px 12px 12px;
+    margin-top: 8px;
+  }
+  .groupbox > legend,
+  .groupbox > .groupbox-label {
+    position: absolute;
+    top: -9px;
+    left: 8px;
+    padding: 0 4px;
+    background: var(--w-face);
+    font-size: 13px;
+  }
+
+  .hr95 {
+    border: 0;
+    border-top: 1px solid var(--w-shadow);
+    border-bottom: 1px solid var(--w-hi);
+    margin: 8px 0;
+  }
+
+  .chip95 {
+    display: inline-block;
+    padding: 0 6px;
+    font-size: 12px;
+    background: var(--w-face);
+    box-shadow: var(--w-thin-sunken);
+    white-space: nowrap;
+  }
+
+  .link95 {
+    color: var(--w-link);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .link95:visited {
+    color: #551a8b;
+  }
+
+  .pixel {
+    font-family: var(--w-pixel);
+  }
+  .mono95 {
+    font-family: var(--w-mono);
+  }
+
+  /* classic segmented progress bar */
+  .progress95 {
+    height: 20px;
+    padding: 3px;
+    background: #fff;
+    box-shadow: var(--w-sunken);
+  }
+  .progress95 > span {
+    display: block;
+    height: 100%;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--w-navy) 0 9px,
+      transparent 9px 11px
+    );
+  }
+
+  /* table / list view */
+  .list95 {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .list95 th {
+    text-align: left;
+    font-weight: normal;
+    padding: 2px 6px;
+    background: var(--w-face);
+    box-shadow: var(--w-raised);
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+  }
+  .list95 td {
+    padding: 3px 6px;
+    vertical-align: top;
+  }
+  .list95 tbody tr:hover {
+    background: var(--w-navy);
+    color: #fff;
+  }
+  .list95 tbody tr:hover .text-muted95 {
+    color: #dfdfdf;
+  }
+
+  .text-muted95 {
+    color: #404040;
+  }
+
+  /* tabs */
+  .tabs95 {
+    display: flex;
+    flex-wrap: wrap;
+    padding-left: 2px;
+    position: relative;
+    z-index: 1;
+  }
+  .tabs95 > button {
+    padding: 3px 10px 2px;
+    margin-right: -1px;
+    background: var(--w-face);
+    font-size: 13px;
+    box-shadow:
+      inset -1px 0 var(--w-dark), inset 1px 1px var(--w-hi),
+      inset -2px 0 var(--w-shadow), inset 2px 2px var(--w-light);
+    transform: translateY(2px);
+  }
+  .tabs95 > button[aria-selected="true"] {
+    transform: none;
+    padding-bottom: 5px;
+    margin: 0 -2px -1px;
+    z-index: 1;
+  }
+  .tabpanel95 {
+    background: var(--w-face);
+    box-shadow: var(--w-raised);
+    padding: 12px;
+  }
+
+  /* retro scrollbars */
+  * {
+    scrollbar-color: var(--w-face) #e8e8e8;
+  }
+  ::-webkit-scrollbar {
+    width: 16px;
+    height: 16px;
+  }
+  ::-webkit-scrollbar-track {
+    background-image: repeating-conic-gradient(var(--w-face) 0 25%, #fff 0 50%);
+    background-size: 2px 2px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--w-face);
+    box-shadow: var(--w-raised);
+  }
+  ::-webkit-scrollbar-corner {
+    background: var(--w-face);
+  }
+
+  /* markdown rendered inside a window */
+  .doc95 {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .doc95 h1,
+  .doc95 h2,
+  .doc95 h3 {
+    font-family: var(--w-pixel);
+    font-weight: 600;
+    margin: 1.2em 0 0.4em;
+  }
+  .doc95 h1 {
+    font-size: 22px;
+  }
+  .doc95 h2 {
+    font-size: 18px;
+  }
+  .doc95 h3 {
+    font-size: 15px;
+  }
+  .doc95 p,
+  .doc95 ul,
+  .doc95 ol,
+  .doc95 pre {
+    margin: 0 0 0.8em;
+  }
+  .doc95 ul {
+    list-style: square;
+    padding-left: 1.4em;
+  }
+  .doc95 ol {
+    list-style: decimal;
+    padding-left: 1.6em;
+  }
+  .doc95 a {
+    color: var(--w-link);
+    text-decoration: underline;
+  }
+  .doc95 code {
+    font-family: var(--w-mono);
+    font-size: 16px;
+    background: #fff;
+    box-shadow: var(--w-thin-sunken);
+    padding: 0 4px;
+  }
+  .doc95 pre {
+    background: #000;
+    color: #c0c0c0;
+    padding: 8px 10px;
+    overflow-x: auto;
+    box-shadow: var(--w-sunken);
+  }
+  .doc95 pre code {
+    background: none;
+    box-shadow: none;
+    padding: 0;
+    color: inherit;
+  }
+  .doc95 img {
+    max-width: 100%;
+    background: #fff;
+    box-shadow: var(--w-sunken);
+    padding: 2px;
+  }
+  .doc95 blockquote {
+    border-left: 3px solid var(--w-shadow);
+    padding-left: 10px;
+    color: #404040;
+  }
+  .doc95 table {
+    border-collapse: collapse;
+    margin-bottom: 0.8em;
+  }
+  .doc95 th,
+  .doc95 td {
+    border: 1px solid var(--w-shadow);
+    padding: 2px 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
