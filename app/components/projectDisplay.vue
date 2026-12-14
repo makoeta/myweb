@@ -47,7 +47,7 @@ const { data: page } = await useAsyncData(
           :src="withBase(post.image || '/placeholder.svg')"
           :alt="post.title"
           loading="lazy"
-          class="size-full object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+          class="size-full object-contain"
         />
       </span>
       <span class="flex items-start justify-between gap-2">
