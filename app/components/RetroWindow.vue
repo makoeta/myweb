@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // A Windows 95/98-style window: navy title bar with icon + controls, optional
-// menu bar and status bar. On wide screens the title bar drags the window
+// status bar. On wide screens the title bar drags the window
 // around (a CSS translate, so the page layout underneath never shifts) and
 // clicking a window raises it above the others. Double-click the title bar to
 // snap it back. On narrow screens windows are plain stacked panels.
@@ -8,8 +8,6 @@ const props = withDefaults(
   defineProps<{
     title: string;
     icon?: string;
-    /** menu bar labels; the first letter is underlined like an accelerator */
-    menu?: string[];
     /** status bar cells */
     status?: string[];
     draggable?: boolean;
@@ -25,7 +23,6 @@ const props = withDefaults(
   }>(),
   {
     icon: "",
-    menu: () => [],
     status: () => [],
     draggable: true,
     closeTo: "",
@@ -178,10 +175,6 @@ function close() {
     </header>
 
     <template v-if="!minimized">
-      <nav v-if="menu.length" class="win-menubar" aria-hidden="true">
-        <span v-for="m in menu" :key="m"><u>{{ m[0] }}</u>{{ m.slice(1) }}</span>
-      </nav>
-
       <div
         class="min-h-0 flex-1"
         :class="[bodyClass, maximized ? 'overflow-auto' : floating ? 'lg:overflow-auto' : '']"

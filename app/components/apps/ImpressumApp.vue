@@ -44,7 +44,6 @@ const reveal = () => {
   <RetroWindow
     title="Impressum.txt - Notepad"
     icon="impressum"
-    :menu="['File', 'Edit', 'Search', 'Help']"
   >
     <section class="sunken flex flex-col gap-6 px-4! py-4! sm:px-6!">
     <header class="flex flex-col gap-1">
