@@ -18,7 +18,7 @@ const props = withDefaults(
 const { data: page } = await useAsyncData(
   `projects-${props.collectionName}-${props.limit}`,
   () => {
-    const q = queryCollection(props.collectionName as "personalProject");
+    const q = queryCollection(props.collectionName as "personalProject").order("date", "DESC");
     // Limited (spotlight) usage — e.g. the landing page — shows only
     // hand-picked `featured` entries. The full listing pages pass
     // limit=0 and intentionally see everything, featured or not.

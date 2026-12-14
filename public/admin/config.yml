@@ -1,0 +1,145 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms@5.7.6/schema/sveltia-cms.json
+#
+# Sveltia CMS, served at /admin/index.html. Keep the fields in sync with the
+# schemas in content.config.ts.
+
+backend:
+  name: github
+  repo: makoeta/myweb
+  branch: main
+  # GitHub Pages can't run an OAuth server, so sign in with an access token.
+  auth_methods: [token]
+  commit_messages:
+    create: 'content: add {{collection}} "{{slug}}"'
+    update: 'content: update {{collection}} "{{slug}}"'
+    delete: 'content: delete {{collection}} "{{slug}}"'
+    uploadMedia: 'content: upload "{{path}}"'
+    deleteMedia: 'content: delete "{{path}}"'
+
+site_url: https://makoeta.github.io/myweb
+
+media_folder: /public/uploads
+# Root-relative without the /myweb base: withBase() adds that when rendering.
+public_folder: /uploads
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+output:
+  omit_empty_optional_fields: true
+
+collections:
+  - name: student-projects
+    label: Student projects
+    label_singular: student project
+    icon: school
+    folder: /content/projects/student
+    slug: "{{title}}"
+    summary: "{{title}}"
+    sortable_fields:
+      fields: [date, title]
+      default: { field: date, direction: descending }
+    fields: &project_fields
+      - { name: title, label: Title }
+      - { name: description, label: Description, widget: text, hint: Short text on the project tile. }
+      - { name: date, label: Date, widget: datetime, type: date, hint: Projects are listed newest first. }
+      - { name: featured, label: Featured on the desktop, widget: boolean, default: false }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: image, label: Image, widget: image, required: false }
+      - { name: repo, label: Repository URL, type: url, required: false }
+      - { name: link, label: Website URL, type: url, required: false }
+      - { name: body, label: Text, widget: markdown }
+
+  - name: personal-projects
+    label: Personal projects
+    label_singular: personal project
+    icon: person
+    folder: /content/projects/personal
+    slug: "{{title}}"
+    summary: "{{title}}"
+    sortable_fields:
+      fields: [date, title]
+      default: { field: date, direction: descending }
+    fields: *project_fields
+
+  - name: career
+    label: Career
+    label_singular: career entry
+    icon: work
+    folder: /content/career
+    slug: "{{company}}-{{role}}"
+    summary: "{{role}} – {{company}}"
+    sortable_fields:
+      fields: [start, company]
+      default: { field: start, direction: descending }
+    fields:
+      - { name: role, label: Role }
+      - name: type
+        label: Type
+        widget: select
+        options:
+          - { label: Work, value: work }
+          - { label: Education, value: education }
+        default: work
+      - { name: company, label: Company / university }
+      - { name: companyUrl, label: Company URL, type: url, required: false }
+      - { name: location, label: Location, required: false }
+      - name: start
+        label: Start
+        hint: YYYY-MM. Entries are listed newest first.
+        pattern: ['^\d{4}-(0[1-9]|1[0-2])$', Use the format YYYY-MM]
+      - name: end
+        label: End
+        hint: YYYY-MM or "present"
+        default: present
+        pattern: ['^(\d{4}-(0[1-9]|1[0-2])|present)$', Use YYYY-MM or "present"]
+      - { name: current, label: Current position, widget: boolean, default: false }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: description, label: Description, widget: text, required: false }
+      - { name: body, label: Text, widget: markdown }
+
+  - name: pages
+    label: Pages
+    icon: article
+    files:
+      - name: research
+        label: Research
+        file: /content/research.yml
+        fields:
+          - name: papers
+            label: Papers and theses
+            label_singular: paper
+            widget: list
+            summary: "{{kind}} – {{title}}"
+            fields:
+              - { name: kind, label: Kind, hint: e.g. Master Thesis }
+              - { name: title, label: Title }
+              - { name: status, label: Status, widget: select, options: [planned, ongoing, done], default: planned }
+              - { name: description, label: Description, widget: text }
+              - { name: to, label: Button target, required: false, hint: "Page on this site, e.g. /contact" }
+              - { name: cta, label: Button text, required: false }
+      - name: skills
+        label: Skills
+        file: /content/skills.yml
+        fields:
+          - name: categories
+            label: Categories (tabs)
+            label_singular: category
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: Title }
+              - name: items
+                label: Skills
+                label_singular: skill
+                widget: list
+                summary: "{{name}}"
+                fields:
+                  - { name: name, label: Name }
+                  - { name: icon, label: Icon, hint: "Name from icones.js.org, e.g. i-simple-icons-python" }
+                  - { name: note, label: Used for }

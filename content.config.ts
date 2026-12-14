@@ -1,3 +1,4 @@
+// Editable through Sveltia CMS: keep public/admin/config.yml in sync with these schemas.
 import { defineCollection, defineContentConfig } from '@nuxt/content'
 import { z } from 'zod'
 
@@ -38,6 +39,34 @@ export default defineContentConfig({
         current: z.boolean().default(false),
         tags: z.array(z.string()).default([]),
         description: z.string().default('')
+      })
+    }),
+    research: defineCollection({
+      type: 'data',
+      source: 'research.yml',
+      schema: z.object({
+        papers: z.array(z.object({
+          kind: z.string(),
+          title: z.string(),
+          status: z.enum(['done', 'ongoing', 'planned']),
+          description: z.string(),
+          to: z.string().optional(),
+          cta: z.string().optional()
+        }))
+      })
+    }),
+    skills: defineCollection({
+      type: 'data',
+      source: 'skills.yml',
+      schema: z.object({
+        categories: z.array(z.object({
+          title: z.string(),
+          items: z.array(z.object({
+            name: z.string(),
+            icon: z.string(),
+            note: z.string()
+          }))
+        }))
       })
     })
   }

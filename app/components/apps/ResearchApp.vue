@@ -1,5 +1,15 @@
 <script setup lang="ts">
-import { PAPERS, RESEARCH_STATUS_META, type ResearchStatus } from "~/utils/research";
+import { RESEARCH_STATUS_META, type ResearchStatus } from "~/utils/research";
+
+const { data: research } = await useAsyncData(
+  "research",
+  () => queryCollection("research").first(),
+  {
+    getCachedData: (key, nuxtApp) =>
+      nuxtApp.payload.data[key] ?? nuxtApp.static.data[key],
+  }
+);
+const papers = computed(() => research.value?.papers ?? []);
 
 // status drawn as a classic segmented progress bar
 const PROGRESS: Record<ResearchStatus, number> = { done: 100, ongoing: 55, planned: 8 };
@@ -10,7 +20,7 @@ const PROGRESS: Record<ResearchStatus, number> = { done: 100, ongoing: 55, plann
     title="Research.doc - WordPad"
     icon="research"
     :menu="['File', 'Edit', 'View', 'Insert', 'Format', 'Help']"
-    :status="['my scientific work — theses and research papers', `${PAPERS.length} items`]"
+    :status="['my scientific work — theses and research papers', `${papers.length} items`]"
   >
     <div class="sunken flex flex-col gap-2 px-4! py-4! sm:px-6!">
       <h1 class="pixel text-3xl font-bold">Research</h1>
@@ -18,7 +28,7 @@ const PROGRESS: Record<ResearchStatus, number> = { done: 100, ongoing: 55, plann
     </div>
 
     <div class="flex flex-col gap-3 px-2 pt-2 pb-1">
-      <fieldset v-for="p in PAPERS" :key="p.kind" class="groupbox">
+      <fieldset v-for="p in papers" :key="p.title" class="groupbox">
         <legend>{{ p.kind }}</legend>
         <div class="flex flex-col gap-2">
           <h2 class="pixel text-lg font-semibold">{{ p.title }}</h2>

@@ -1,75 +1,18 @@
 <script setup lang="ts">
-
-// A curated stack — not the full github.com/makoeta badge wall. Each row pairs
-// a label with a verified simple-icons slug and a short note on what it's for.
-interface Skill {
-  name: string;
-  icon: string;
-  note: string;
-}
-interface Category {
-  title: string;
-  icon: string;
-  items: Skill[];
-}
-
-const categories: Category[] = [
+// A curated stack (content/skills.yml), not the full github.com/makoeta badge
+// wall. Each row pairs a label with an icon and a short note on what it's for.
+const { data: skills } = await useAsyncData(
+  "skills",
+  () => queryCollection("skills").first(),
   {
-    title: "languages",
-    icon: "i-lucide-code-xml",
-    items: [
-      { name: "Python", icon: "i-simple-icons-python", note: "ML, scripting & backends" },
-      { name: "TypeScript", icon: "i-simple-icons-typescript", note: "day-to-day, front & back" },
-      { name: "Java", icon: "i-simple-icons-openjdk", note: "backend services" },
-      { name: "Rust", icon: "i-simple-icons-rust", note: "systems & performance work" },
-    ],
-  },
-  {
-    title: "frameworks",
-    icon: "i-lucide-layout-template",
-    items: [
-      { name: "LangChain", icon: "i-simple-icons-langchain", note: "LLM app orchestration" },
-      { name: "Agno", icon: "i-lucide-bot", note: "agentic AI framework" },
-      { name: "Vue / Nuxt", icon: "i-simple-icons-nuxt", note: "frontend framework of choice" },
-      { name: "FastAPI", icon: "i-simple-icons-fastapi", note: "Python web APIs" },
-      { name: "Angular", icon: "i-simple-icons-angular", note: "component-based frontends" },
-      { name: "Spring", icon: "i-simple-icons-spring", note: "Java web backends" },
-    ],
-  },
-  {
-    title: "machine learning",
-    icon: "i-lucide-brain-circuit",
-    items: [
-      { name: "PyTorch", icon: "i-simple-icons-pytorch", note: "deep learning" },
-      { name: "TensorFlow", icon: "i-simple-icons-tensorflow", note: "deep learning" },
-      { name: "scikit-learn", icon: "i-simple-icons-scikitlearn", note: "classical ML" },
-    ],
-  },
-  {
-    title: "databases",
-    icon: "i-lucide-database",
-    items: [
-      { name: "PostgreSQL", icon: "i-simple-icons-postgresql", note: "relational, my default" },
-      { name: "MongoDB", icon: "i-simple-icons-mongodb", note: "document store" },
-      { name: "MySQL", icon: "i-simple-icons-mysql", note: "relational" },
-      { name: "SQLite", icon: "i-simple-icons-sqlite", note: "embedded & local" },
-    ],
-  },
-  {
-    title: "tools & infrastructure",
-    icon: "i-lucide-wrench",
-    items: [
-      { name: "Docker", icon: "i-simple-icons-docker", note: "containerization" },
-      { name: "Git", icon: "i-simple-icons-git", note: "version control" },
-      { name: "GitHub Actions", icon: "i-simple-icons-githubactions", note: "CI/CD pipelines" },
-      { name: "Linux", icon: "i-simple-icons-linux", note: "daily driver & servers" },
-      { name: "Raspberry Pi", icon: "i-simple-icons-raspberrypi", note: "IoT & hardware projects" },
-    ],
-  },
-];
+    getCachedData: (key, nuxtApp) =>
+      nuxtApp.payload.data[key] ?? nuxtApp.static.data[key],
+  }
+);
+const categories = computed(() => skills.value?.categories ?? []);
 
 const tab = ref(0);
-const current = computed(() => categories[tab.value]!);
+const current = computed(() => categories.value[tab.value]);
 const { close } = useDesktop();
 </script>
 
@@ -110,7 +53,7 @@ const { close } = useDesktop();
             </tr>
           </thead>
           <tbody>
-            <tr v-for="(s, j) in current.items" :key="s.name">
+            <tr v-for="(s, j) in current?.items" :key="s.name">
               <td class="text-muted95 mono95 text-base">{{ String(j + 1).padStart(2, "0") }}</td>
               <td class="whitespace-nowrap">
                 <UIcon :name="s.icon" class="mr-2 -mb-0.5 size-4" aria-hidden="true" />{{ s.name }}

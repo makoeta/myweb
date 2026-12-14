@@ -3,7 +3,7 @@
 // research). Always mounted under the app windows, see layouts/default.vue.
 import ProjectDisplay from "~/components/projectDisplay.vue";
 import { SOCIAL_LINKS } from "~/utils/site";
-import { PAPERS, RESEARCH_STATUS_META, type ResearchStatus } from "~/utils/research";
+import { RESEARCH_STATUS_META, type ResearchStatus } from "~/utils/research";
 
 const socials = SOCIAL_LINKS;
 
@@ -50,12 +50,22 @@ const hovered = ref<(typeof topics)[number] | null>(null);
 // disappeared until a hard reload.
 const { data: jobs } = await useAsyncData(
   "home-career",
-  () => queryCollection("career").where("type", "=", "work").limit(3).all(),
+  () => queryCollection("career").where("type", "=", "work").order("start", "DESC").limit(3).all(),
   {
     getCachedData: (key, nuxtApp) =>
       nuxtApp.payload.data[key] ?? nuxtApp.static.data[key],
   }
 );
+
+const { data: research } = await useAsyncData(
+  "research",
+  () => queryCollection("research").first(),
+  {
+    getCachedData: (key, nuxtApp) =>
+      nuxtApp.payload.data[key] ?? nuxtApp.static.data[key],
+  }
+);
+const papers = computed(() => research.value?.papers ?? []);
 
 // research status drawn as a classic segmented progress bar
 const PROGRESS: Record<ResearchStatus, number> = { done: 100, ongoing: 55, planned: 8 };
@@ -236,8 +246,8 @@ const openCareer = () => router.push("/career");
         @close="closed.add('research')"
       >
         <NuxtLink
-          v-for="p in PAPERS"
-          :key="p.kind"
+          v-for="p in papers"
+          :key="p.title"
           to="/research"
           class="group flex flex-col gap-1"
         >

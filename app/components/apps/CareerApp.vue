@@ -5,7 +5,7 @@
 // dump isn't loaded, so it returns empty until a hard reload.
 const { data: jobs } = await useAsyncData(
   "career",
-  () => queryCollection("career").all(),
+  () => queryCollection("career").order("start", "DESC").all(),
   {
     getCachedData: (key, nuxtApp) =>
       nuxtApp.payload.data[key] ?? nuxtApp.static.data[key],
