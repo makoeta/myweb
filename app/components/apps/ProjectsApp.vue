@@ -11,7 +11,6 @@ const folders = [
   <RetroWindow
     title="C:\Projects"
     icon="i-pixelarticons-folder"
-    :menu="['File', 'Edit', 'View', 'Favorites', 'Help']"
     :status="['a selection of things i have built', 'My Computer']"
   >
     <div class="mb-1 flex items-center gap-2 text-xs">

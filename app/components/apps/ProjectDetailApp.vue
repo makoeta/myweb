@@ -21,7 +21,6 @@ const { data: doc } = await useAsyncData(
     v-if="doc"
     :title="`${doc.title} - Notepad`"
     icon="i-pixelarticons-script"
-    :menu="['File', 'Edit', 'Search', 'Help']"
     :status="[doc.tags?.join(', ') || 'project', doc.date ?? '']"
   >
     <!-- toolbar -->

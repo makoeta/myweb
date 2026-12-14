@@ -14,7 +14,6 @@ const meta = computed(() => META[props.kind]);
   <RetroWindow
     :title="`C:\\Projects\\${kind}`"
     icon="i-pixelarticons-folder"
-    :menu="['File', 'Edit', 'View', 'Help']"
     :status="[meta.tagline]"
   >
     <div class="mb-1 flex items-center gap-2 text-xs">

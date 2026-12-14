@@ -17,7 +17,6 @@ const { data: jobs } = await useAsyncData(
   <RetroWindow
     title="Career.log - Notepad"
     icon="i-pixelarticons-briefcase"
-    :menu="['File', 'Edit', 'Search', 'Help']"
     :status="['my professional path so far', `${jobs?.length ?? 0} entries`]"
   >
     <div class="sunken flex flex-col gap-1 px-4! py-4! sm:px-6!">

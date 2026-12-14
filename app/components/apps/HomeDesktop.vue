@@ -164,7 +164,6 @@ const openCareer = () => router.push("/career");
       v-if="!closed.has('projects')"
       title="C:\Projects"
       icon="i-pixelarticons-folder"
-      :menu="['File', 'Edit', 'View', 'Help']"
       class="lg:col-span-7"
       @close="closed.add('projects')"
     >
