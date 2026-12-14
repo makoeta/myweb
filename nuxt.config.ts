@@ -1,5 +1,10 @@
 import tailwindcss from "@tailwindcss/vite";
 
+// Under WSL, a project on a Windows drive (/mnt/c, /mnt/d, ...) gets no
+// inotify events, so neither Vite's HMR nor Nuxt's watcher notices edits and
+// `npm run dev` has to be restarted. Poll for changes in that case only.
+const pollFiles = Boolean(process.env.WSL_DISTRO_NAME) && process.cwd().startsWith("/mnt/");
+
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
@@ -45,7 +50,17 @@ export default defineNuxtConfig({
       routes: ["/", "/card"],
     },
   },
+  watchers: {
+    chokidar: { usePolling: pollFiles, interval: 300 },
+  },
+  experimental: {
+    // the default watcher can't poll; chokidar can
+    watcher: pollFiles ? "chokidar" : undefined,
+  },
   vite: {
+    server: {
+      watch: pollFiles ? { usePolling: true, interval: 300 } : undefined,
+    },
     plugins: [tailwindcss()],
     optimizeDeps: {
       include: ["@vue/devtools-core", "@vue/devtools-kit"],
